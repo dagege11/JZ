@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 手机端适配核心代码，必须加 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>教资上岸岛屿</title>
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <!-- 主菜单界面 -->
+<div class="main-menu" id="main-menu">
+    <!-- 左上角红圈位置的装饰贴纸 -->
+    <img src="top-left-sticker.png" alt="装饰贴纸" class="menu-decor top-left-decor">
+    
+    <!-- 左侧小女孩装饰图 -->
+    <img src="girl-student.png" alt="学生装饰" class="menu-decor left-decor">
+    <!-- 右侧小男孩装饰图 -->
+    <img src="boy-student.png" alt="学生装饰" class="menu-decor right-decor">
+    
+
+    <h1 class="menu-title">教资上岸岛</h1>
+    <div class="menu-btns">
+        <button class="menu-btn single-btn" id="single-btn">单人模式</button>
+        <button class="menu-btn double-btn" id="double-btn">双人对战</button>
+        <button class="menu-btn exit-btn" id="exit-btn">退出游戏</button>
+    </div>
+</div>
+
+    <!-- 游戏界面：默认隐藏 -->
+<div class="game-screen" id="game-screen" style="display: none;">
+    <!-- 左侧红圈装饰图（骰子金币）- 只在棋盘界面显示 -->
+    <img src="game-left-decor.png" alt="左侧棋盘装饰" class="game-side-decor left-side-decor">
+    <!-- 右侧红圈装饰图（皇冠礼物）- 只在棋盘界面显示 -->
+    <img src="game-right-decor.png" alt="右侧棋盘装饰" class="game-side-decor right-side-decor">
+
+    <!-- 顶部信息栏：对应原游戏的角色+积分显示 -->
+    <div class="top-bar">
+        <div class="info" id="game-info">[👶 萌新] 综合:0 | 教育学:0 | 心理学:0 | 法规:0</div>
+    </div>
+
+    <!-- 棋盘容器：对应原游戏的9x9大富翁棋盘 -->
+    <div class="board-container">
+        <div class="board" id="board">
+            <!-- 32个格子会用JS自动生成，和你的BOARD数组一一对应 -->
+        </div>
+        <!-- 中间的骰子 -->
+        <div class="dice" id="dice">🎲</div>
+    </div>
+
+    <!-- 底部按钮栏：掷骰子、成就、错题本、返回主菜单 -->
+    <div class="bottom-bar">
+        <button id="roll-btn" class="btn roll-btn">🎲 掷骰子</button>
+        <button id="roll1-btn" class="btn roll1-btn" style="display: none;">🎲 玩家1</button>
+        <button id="roll2-btn" class="btn roll2-btn" style="display: none;">🎲 玩家2</button>
+        <button id="achieve-btn" class="btn achieve-btn">🏆 成就</button>
+        <button id="err-btn" class="btn err-btn">📚 错题本</button>
+        <button id="back-btn" class="btn back-btn">🏠 返回</button>
+    </div>
+</div>
+
+    <!-- 角色选择弹窗：默认隐藏 -->
+    <div class="modal" id="char-modal">
+        <div class="modal-content char-content">
+            <h2>选择角色</h2>
+            <div class="char-list" id="char-list">
+                <!-- 角色按钮用JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 答题弹窗：默认隐藏 -->
+    <div class="modal" id="quest-modal">
+        <div class="modal-content quest-content">
+            <h3 id="quest-title">题目</h3>
+            <div class="quest-options" id="quest-options">
+                <!-- 选项用JS动态生成 -->
+            </div>
+            <p class="quest-exp" id="quest-exp" style="display: none;"></p>
+        </div>
+    </div>
+
+    <!-- 成就弹窗：默认隐藏 -->
+    <div class="modal" id="achieve-modal">
+        <div class="modal-content achieve-content">
+            <h2>🏆 成就列表</h2>
+            <div class="achieve-list" id="achieve-list">
+                <!-- 成就列表用JS动态生成 -->
+            </div>
+            <button class="btn close-btn" onclick="closeModal('achieve-modal')">关闭</button>
+        </div>
+    </div>
+
+    <!-- 错题本弹窗：默认隐藏 -->
+    <div class="modal" id="err-modal">
+        <div class="modal-content err-content">
+            <h2>📚 错题本</h2>
+            <div class="err-tabs" id="err-tabs">
+                <!-- 错题分页用JS动态生成 -->
+            </div>
+            <div class="err-content-inner" id="err-content">
+                <!-- 错题内容用JS动态生成 -->
+            </div>
+            <button class="btn close-btn" onclick="closeModal('err-modal')">关闭</button>
+        </div>
+    </div>
+
+    <!-- 消息弹窗：提示奖励/惩罚 -->
+    <div class="modal" id="msg-modal">
+        <div class="modal-content msg-content">
+            <h3 id="msg-title">提示</h3>
+            <p id="msg-text">内容</p>
+            <button class="btn close-btn" onclick="closeModal('msg-modal')">确定</button>
+        </div>
+    </div>
+
+    <!-- 引入游戏逻辑文件 -->
+    <script src="game.js"></script>
+</body>
+</html>

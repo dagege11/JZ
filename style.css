@@ -1,0 +1,556 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 全局主题：和你原游戏一致的黄色主题 */
+:root {
+    --main-bg: #FFD700;
+    --text-color: #8B4222;
+    --accent-color: #FF5722;
+    --cell-bg: #F0F0F0;
+    --cell-border: #333;
+    --white: #fff;
+    --p1-color: #f44336;
+    --p2-color: #2196F3;
+}
+
+body {
+    background-color: var(--main-bg);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===================== 主菜单样式 ===================== */
+.main-menu {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--main-bg);
+}
+
+.menu-title {
+    font-family: "华文琥珀", sans-serif;
+    font-size: 50px;
+    font-weight: bold;
+    color: var(--accent-color);
+    background-color: var(--white);
+    padding: 20px 40px;
+    border-radius: 12px;
+    margin-bottom: 60px;
+}
+
+.menu-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-btn {
+    width: 200px;
+    height: 70px;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.single-btn {
+    background-color: var(--accent-color);
+}
+
+.double-btn {
+    background-color: #2196F3;
+}
+
+/* ===================== 游戏界面样式 ===================== */
+.game-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部信息栏 */
+.top-bar {
+    height: 80px;
+    width: 100%;
+    background-color: var(--main-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    flex-shrink: 0;
+}
+
+.top-bar .info {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: center;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+/* 棋盘容器：核心修复，保证正方形棋盘居中 */
+.board-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* 9x9棋盘布局：核心修复，严格9行9列正方形 */
+.board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    width: min(90vmin, 750px);
+    height: min(90vmin, 750px);
+    gap: 3px;
+    background-color: var(--white);
+    padding: 3px;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* 棋盘格子样式：修复大小适配 */
+.cell {
+    background-color: var(--cell-bg);
+    border: 2px solid var(--cell-border);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cell-icon {
+    font-size: clamp(10px, 2vmin, 18px);
+    margin-bottom: 1px;
+    line-height: 1;
+}
+
+.cell-desc {
+    font-size: clamp(5px, 1.2vmin, 8px);
+    line-height: 1.1;
+    word-break: break-all;
+    color: #333;
+}
+
+/* 玩家位置标记 */
+.player-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: 1px;
+}
+
+.player-tag {
+    font-size: clamp(10px, 2vmin, 16px);
+    line-height: 1;
+}
+
+/* 中间的骰子：核心修复，固定在棋盘正中心 */
+.dice {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(40px, 10vmin, 80px);
+    font-weight: bold;
+    background-color: var(--white);
+    border-radius: 12px;
+    width: clamp(60px, 15vmin, 120px);
+    height: clamp(60px, 15vmin, 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* 骰子动画 */
+.dice-rolling {
+    animation: shake 0.07s linear infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    25% { transform: translate(-50%, -50%) rotate(-10deg); }
+    50% { transform: translate(-50%, -50%) rotate(0deg); }
+    75% { transform: translate(-50%, -50%) rotate(10deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* 底部按钮栏：修复布局适配 */
+.bottom-bar {
+    height: 70px;
+    width: 100%;
+    background-color: var(--main-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 10px;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn {
+    height: 45px;
+    border: none;
+    border-radius: 8px;
+    font-size: clamp(12px, 2vmin, 14px);
+    font-weight: bold;
+    color: var(--white);
+    cursor: pointer;
+    flex: 1;
+    min-width: 60px;
+    max-width: 130px;
+}
+
+.roll-btn, .roll1-btn {
+    background-color: var(--accent-color);
+}
+
+.roll2-btn {
+    background-color: #2196F3;
+}
+
+.achieve-btn {
+    background-color: #FFC107;
+    color: #000;
+}
+
+.err-btn {
+    background-color: #4CAF50;
+}
+
+.back-btn {
+    background-color: #9E9E9E;
+}
+
+.close-btn {
+    background-color: #9E9E9E;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 弹窗通用样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* 角色选择弹窗 */
+.char-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.char-btn {
+    height: 60px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--white);
+    cursor: pointer;
+}
+
+/* 答题弹窗 */
+.quest-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.option-btn {
+    height: 50px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    text-align: left;
+    padding: 0 15px;
+}
+
+.option-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.option-btn.selected {
+    background-color: #90EE90;
+    border-color: #2E7D32;
+}
+
+.quest-exp {
+    background-color: #ccffcc;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* 成就/错题本弹窗 */
+.achieve-list, .err-content-inner {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.achieve-item {
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.achieve-item.unlocked {
+    background-color: #f0f0f0;
+    color: green;
+}
+
+.achieve-item.locked {
+    background-color: #f0f0f0;
+    color: #999;
+}
+
+.err-item {
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.err-item .q-text {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.err-item .exp-text {
+    font-size: 14px;
+    background-color: #ccffcc;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.err-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.tab-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #eee;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tab-btn.active {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+/* 手机端适配优化 */
+@media (max-width: 768px) {
+    .menu-title {
+        font-size: 30px;
+        padding: 15px 25px;
+        margin-bottom: 40px;
+    }
+
+    .menu-btn {
+        width: 160px;
+        height: 60px;
+        font-size: 18px;
+    }
+
+    .top-bar .info {
+        font-size: 12px;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+/* 主菜单装饰图样式 */
+.menu-decor {
+    position: absolute; /* 绝对定位，完全不影响原有按钮和标题的布局 */
+    z-index: 1; /* 放在按钮后面，不会挡住按钮点击 */
+    object-fit: contain; /* 保证图片不变形 */
+}
+
+/* 左侧小女孩：放到你圈的左下角位置 */
+.left-decor {
+    left: 5%; /* 距离页面左边5%的位置，你可以改这个数值左右移动 */
+    bottom: 5%; /* 距离页面底部5%的位置，你可以改这个数值上下移动 */
+    max-width: 35%; /* 图片最大宽度占页面35%，你可以改这个数值放大缩小 */
+    max-height: 70vh; /* 图片最大高度占页面70%，防止溢出 */
+}
+
+/* 右侧小男孩：放到你圈的右下角位置 */
+.right-decor {
+    right: 5%; /* 距离页面右边5%的位置，你可以改这个数值左右移动 */
+    bottom: 5%; /* 距离页面底部5%的位置，你可以改这个数值上下移动 */
+    max-width: 35%; /* 图片最大宽度占页面35%，你可以改这个数值放大缩小 */
+    max-height: 70vh; /* 图片最大高度占页面70%，防止溢出 */
+}
+
+/* 手机端适配：防止图片挡住按钮 */
+@media (max-width: 768px) {
+    .menu-decor {
+        max-width: 25%;
+        opacity: 0.8; /* 手机上半透明，不挡按钮 */
+    }
+    .left-decor {
+        left: 2%;
+        bottom: 2%;
+    }
+    .right-decor {
+        right: 2%;
+        bottom: 2%;
+    }
+}
+
+/* 左上角红圈位置的装饰贴纸样式 */
+.top-left-decor {
+    position: absolute; /* 绝对定位，完全不打乱你原有的布局 */
+    z-index: 1; /* 放在按钮和标题后面，绝对不会挡住任何可点击的内容 */
+    object-fit: contain; /* 强制保证图片不变形 */
+    /* 精准定位到你圈的左上角红圈位置 */
+    top: 8%; /* 距离页面顶部8%，改这个数值可以上下移动图片 */
+    left: 5%; /* 距离页面左侧5%，改这个数值可以左右移动图片 */
+    /* 控制图片大小 */
+    max-width: 28%; /* 图片最大宽度占页面28%，改这个数值就能放大缩小 */
+    max-height: 35vh; /* 限制最大高度，防止溢出页面 */
+}
+
+/* 手机端适配，防止图片挡住内容 */
+@media (max-width: 768px) {
+    .top-left-decor {
+        max-width: 22%;
+        top: 5%;
+        left: 3%;
+        opacity: 0.8; /* 手机上半透明，不遮挡标题和按钮 */
+    }
+}
+
+
+/* 【核心】给你的棋盘界面容器加相对定位，装饰图只在这个区域内显示 */
+.game-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 棋盘左右装饰通用样式 */
+.game-side-decor {
+    position: absolute;
+    z-index: 0; /* 强制放在最底层！！绝对不会挡住顶部栏、棋盘、骰子、底部按钮的任何点击 */
+    object-fit: contain; /* 保证图片不变形，完美贴合你的红圈 */
+    opacity: 0.9; /* 轻微半透明，和黄色背景融合更自然，不抢棋盘焦点 */
+}
+
+/* 左侧装饰（骰子金币）- 精准放进左红圈 */
+.left-side-decor {
+    left: 2%; /* 距离页面左边缘2%，刚好填满左红圈 */
+    top: 50%;
+    transform: translateY(-50%); /* 完美垂直居中，和棋盘上下对齐 */
+    max-width: 18%; /* 宽度刚好适配红圈，想放大就改大这个数值（比如20%），缩小就改小（比如15%） */
+    max-height: 85vh; /* 限制高度，不会溢出页面 */
+}
+
+/* 右侧装饰（皇冠礼物）- 精准放进右红圈，和左侧完美对称 */
+.right-side-decor {
+    right: 2%; /* 距离页面右边缘2%，刚好填满右红圈 */
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 18%;
+    max-height: 85vh;
+}
+
+/* 手机端适配，自动缩小不挡棋盘 */
+@media (max-width: 768px) {
+    .game-side-decor {
+        max-width: 12%;
+        opacity: 0.8;
+    }
+    .left-side-decor {
+        left: 1%;
+    }
+    .right-side-decor {
+        right: 1%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 原有手机端样式保留，新增下面这段 */
+    .cell-desc {
+        font-size: clamp(4px, 1vmin, 6px);
+        line-height: 1;
+    }
+    .cell-icon {
+        font-size: clamp(8px, 1.8vmin, 14px);
+    }
+}
+
+
+
